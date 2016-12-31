@@ -1,6 +1,6 @@
-# Siv3D C++ スタイルガイド
+# Siv3D C++ Style Guide
 
-## 命名規約
+## 命名規則
 
 ### 変数
 ✅ 変数名は小文字から始まる mixed-case
