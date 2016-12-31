@@ -301,3 +301,199 @@ while (System::Update())
 ```
 
 ---------------------------------------
+
+### 関数
+
+✅ 引数の区切りのカンマの後には半角スペースを入れる
+
+```cpp
+void Resize(int32 x, int32 y);
+```
+
+✅ 関数定義では、仮引数の値を変更しない場合、算術型や列挙型であっても const をつける
+
+```cpp
+int32 Max(const int32 a, const int32 b)
+{
+	return a > b ? a : b;
+}
+```
+
+✅ 関数宣言時、値渡しの仮引数が算術型か列挙型であれば const はつけない
+
+```cpp
+int32 Max(int32 a, int32 b);
+```
+
+---------------------------------------
+
+### クラス・構造体
+✅ 特に理由が無ければ private メンバを public メンバより先に書く
+
+✅ メンバ関数はコンストラクタ、デストラクタ、コピー演算子、その他の順に書く
+
+✅ メンバ変数をメンバ関数よりも先に書く
+
+```cpp
+struct Point
+{
+	int32 x = 0;
+
+	int32 y = 0;
+};
+
+class Widget
+{
+private:
+    
+	int32 m_a = 0;
+    
+	int32 m_b = 0;
+    
+	void increment()
+	{
+		++m_a;
+
+		++m_b;
+	}
+
+public:
+
+	Widget() = default;
+
+	Widget(const int32 a, const int32 b)
+		: m_a(a)
+		, m_b(b)
+	{
+		Console << L"Hello!";
+	}
+	
+	~Widget()
+	{
+		Console <<L "Good Bye!";
+	}
+
+	Widget operator +(const Widget& widget) const
+	{
+		return Widget(m_a + widget.m_a, m_b + widget.m_b);
+	}
+
+	void update()
+	{
+		increment();
+	}
+
+	void print() const
+	{
+		Console << m_a << L", " << m_b;
+	}
+};
+```
+
+---------------------------------------
+
+### コメント
+
+✅ ユーザ API には XML ドキュメントコメントを記述する
+
+✅📃 内部実装では XML ドキュメントコメントを記述する必要はない
+
+✅ コメントの本文では半角英数字と全角文字の間には半角スペースを入れる
+
+```cpp
+/// <summary>
+/// マルチバイト ASCII 文字列をワイド文字列に変換します。
+/// </summary>
+/// <param name="asciiStr">
+/// ASCII 文字で構成されたマルチバイト文字列
+/// </param>
+/// <remarks>
+/// Widen() 関数より高速に動作します。
+/// </remarks>
+/// <returns>
+/// 変換されたワイド文字列
+/// </returns>
+String WidenAscii(CStringView asciiStr);
+```
+
+---------------------------------------
+
+### プリプロセッサ ディレクティブ
+
+✅ # include ディレクティブは
+
+- C 言語由来の C++ 標準ライブラリ `<cstdlib>`, `<cmath>`, `<cassert>`
+- C++ 標準ライブラリ `<vector>`, `<array>`, `<random>`
+- Siv3D・サードパーティライブラリ `"Fwd.hpp"`, `"String.hpp"`, `"Format.hpp"`
+
+の順にインクルードする
+
+✅ ディレクトリ区切り文字は `/` を 使う
+
+✅ `#` の直後には半角スペースを入れる
+
+```cpp
+# pragma once
+# include <vector>
+# include "Fwd.hpp"
+```
+
+✅ インクルードガードには `# pragma once` のみを用いる
+
+✅ MSVC の警告抑制には `S3D_DISABLE_MSVC_WARNINGS_PUSH(warnings)`, `S3D_DISABLE_MSVC_WARNINGS_POP()` マクロを使う
+
+```cpp
+
+S3D_DISABLE_MSVC_WARNINGS_PUSH(4100)
+
+//
+
+S3D_DISABLE_MSVC_WARNINGS_POP()
+
+```
+
+✅ プラットフォーム間の差異を吸収するマクロは先頭の `#` を該当箇所のスコープ `{` と同じインデントにし、その内側のコードは前後に空白行を入れる
+
+```cpp
+namespace s3d
+{
+# if defined(SIV3D_TARGET_MACOS)
+
+	namespace detail
+	{
+		static __inline__ uint64 rdtsc()
+		{
+			uint32 hi, lo;
+			__asm__ __volatile__("rdtsc" : "=a"(lo), "=d"(hi));
+			return static_cast<uint64>(lo) | (static_cast<uint64>(hi) << 32);
+		}
+	}
+
+# endif
+
+	inline void AlignedFree(void* p)
+	{
+	# if defined(SIV3D_TARGET_WINDOWS)
+
+		::_aligned_free(p);
+
+	# else
+
+		::free(p);
+
+	# endif
+	}
+}
+```
+
+---------------------------------------
+
+### 演算子
+
+✅ 演算子オーバーロードの定義では、演算子の前に半角スペースを入れ、後ろには半角スペースを入れない
+
+```cpp
+Point& operator +=(const Point&);
+```
+
+---------------------------------------
