@@ -35,3 +35,186 @@ constexpr size_t maxSize = 1024;
 ```
 
 ---------------------------------------
+
+### 列挙子
+
+✅ 列挙子は大文字から始まる mixed-case
+```cpp
+enum class SpecialFolder
+{
+	Desktop,
+
+	Documents,
+
+	LocalAppData,
+}
+```
+
+📌 列挙子の名前が `if` を含む場合、例外的に `if` の前後をアンダースコアで区切る
+```cpp
+enum class CopyOption
+{
+	Fail_if_Exists,
+
+	Overwrite_if_Exists,
+	
+	Rename_if_Exists,
+};
+```
+
+---------------------------------------
+
+### 関数
+✅ 非メンバ関数は大文字から始まる mixed-case
+```cpp
+void Sleep();
+
+void SetTitle();
+
+WindowState GetWindowState();
+```
+
+✅ メンバ関数は小文字から始まる mixed-case
+```cpp
+void Image::resize(int32 width, int32 height);
+
+void Sound::setVolume(double volume);
+
+Vec2 Vec2::movedBy(double x, double y);
+```
+
+📌 C++ 標準ライブラリのラッパークラスなどのメンバ関数では、例外的に単語をアンダースコアで区切る場合もある
+```cpp
+bool String::starts_with(wchar ch);
+
+size_t Array::count_if(Fty f);
+
+void Grid::remove_rows();
+```
+
+---------------------------------------
+
+### 名前空間
+✅ `s3d` 以外の名前空間は大文字からから始まる mixed-case
+```cpp
+namespace s3d
+{
+	namespace System
+	{
+
+	}
+
+	namespace Window
+	{
+
+	}
+
+	namespace Time
+	{
+
+	}
+}
+```
+
+✅:page_with_curl: `s3d` 名前空間内にある内部実装のための機能に関しては `detail` 名前空間に入れる
+```cpp
+namespace s3d
+{
+	namespace detail
+	{
+	
+	}
+	
+	namespace System
+	{
+		namespace detail
+		{
+
+		}	
+	}
+}
+```
+
+---------------------------------------
+
+### クラス・構造体
+
+✅ クラスと構造体の名前は大文字から始まる mixed-case
+```cpp
+struct Date;
+
+struct Circle;
+
+class TextReader;
+```
+
+---------------------------------------
+
+### メンバ変数
+✅ private メンバ変数は `m_` プレフィックスをつける
+```cpp
+class Stopwatch
+{
+private:
+
+	bool m_isStarted = false;
+};
+
+class Image
+{
+private:
+
+	Array<Color> m_data;
+};
+```
+
+---------------------------------------
+
+### ループ変数
+
+✅ 一般的なループでは `i`, `k`, `m` を使う
+
+- :warning: `j` は `i` と誤読しやすいので避ける
+```cpp
+for (int32 i = 0; i < 10; ++i)
+{
+	for (int32 k = 0; k < 5; ++k)
+	{
+
+	}
+}
+```
+
+✅ 座標に関するループでは `x`, `y`, `z` を使う
+```cpp
+for (int32 y = 0; y < height; ++y)
+{
+	for (int32 x = 0; x < width; ++x)
+	{
+		gird[y][x] = 0;
+	}
+}
+```
+
+✅ イテレータは `it` を使う
+```cpp
+for (auto it = v.begin(); it != v.end(); ++it)
+{
+
+}
+```
+
+---------------------------------------
+
+### その他
+
+✅ 略語やアクロニムは大文字を使う
+```cpp
+class HTTPClient;
+
+class CSVReader;
+
+namespace MIDI;
+```
+
+---------------------------------------
