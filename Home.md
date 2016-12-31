@@ -78,7 +78,7 @@ void Sound::setVolume(double volume);
 Vec2 Vec2::movedBy(double x, double y);
 ```
 
-📌 C++ 標準ライブラリのラッパークラスなどのメンバ関数では、例外的に単語をアンダースコアで区切る場合もある
+📌 標準ライブラリのラッパーなどのメンバ関数では、例外的に単語をアンダースコアで区切る場合がある
 ```cpp
 bool String::starts_with(wchar ch);
 
