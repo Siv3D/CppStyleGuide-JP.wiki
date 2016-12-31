@@ -11,11 +11,6 @@ double currentSpeed = 1.0;
 
 bool isPlaying = false;
 ```
-⚠️ 省略した名前はなるべく使わない
-- `dir` → `direction` or `directory`
-- `col` → `color`
-- `len` → `length`
-- 📌 例外: `pos` (position), `num` (number), `min` (minimum), `max` (maximum) は省略してよい
 
 ---------------------------------------
 
@@ -209,12 +204,30 @@ for (auto it = v.begin(); it != v.end(); ++it)
 ### その他
 
 ✅ 略語やアクロニムは大文字を使う
+
+- 📌 例外: 単語が変数名の先頭にくる場合は全て小文字にする
+
 ```cpp
 class HTTPClient;
 
 class CSVReader;
 
 namespace MIDI;
+```
+
+⚠️ 省略した名前はなるべく使わない
+
+- 📌 例外: `pos` (position), `num` (number), `min` (minimum), `max` (maximum) は省略してよい
+
+```cpp
+// ❌ Vec2 dir;
+Vec2 diretion;
+
+// ❌ Color col;
+Color color;
+
+// ❌ double len;
+double length;
 ```
 
 ---------------------------------------
