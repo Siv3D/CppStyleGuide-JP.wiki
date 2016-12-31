@@ -213,6 +213,8 @@ class HTTPClient;
 class CSVReader;
 
 namespace MIDI;
+
+unit8 midiMessage;
 ```
 
 ⚠️ 省略した名前はなるべく使わない
