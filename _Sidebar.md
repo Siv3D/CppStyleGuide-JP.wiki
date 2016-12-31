@@ -16,6 +16,6 @@
  - [関数](https://github.com/Siv3D/CppStyleGuide-JP/wiki#関数-1)
  - [クラス・構造体](https://github.com/Siv3D/CppStyleGuide-JP/wiki#クラス構造体-1)
  - [コメント](https://github.com/Siv3D/CppStyleGuide-JP/wiki#コメント)
- - [プリプロセッサ ディレクティブ](https://github.com/Siv3D/CppStyleGuide-JP/wiki#[プリプロセッサ-ディレクティブ)
+ - [プリプロセッサ ディレクティブ](https://github.com/Siv3D/CppStyleGuide-JP/wiki#プリプロセッサ-ディレクティブ)
  - [演算子](https://github.com/Siv3D/CppStyleGuide-JP/wiki#演算子)
  - [型](https://github.com/Siv3D/CppStyleGuide-JP/wiki#型)
