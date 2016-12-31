@@ -10,3 +10,12 @@
  - [ソース・ヘッダファイル](https://github.com/Siv3D/CppStyleGuide-JP/wiki#ソースヘッダファイル)
  - [その他](https://github.com/Siv3D/CppStyleGuide-JP/wiki#その他)
 
+- [コーディングスタイル](https://github.com/Siv3D/CppStyleGuide-JP/wiki#コーディングスタイル)
+ - インデント
+ - 波括弧
+ - 関数
+ - クラス・構造体
+ - コメント
+ - プリプロセッサ ディレクティブ
+ - 演算子
+ - 型
