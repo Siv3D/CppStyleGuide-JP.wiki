@@ -116,7 +116,7 @@ namespace s3d
 }
 ```
 
-✅:page_with_curl: `s3d` 名前空間内にある内部実装のための機能に関しては `detail` 名前空間に入れる
+✅📃 `s3d` 名前空間内にある内部実装のための機能に関しては `detail` 名前空間に入れる
 ```cpp
 namespace s3d
 {
