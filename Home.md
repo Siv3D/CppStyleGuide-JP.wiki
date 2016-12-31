@@ -3,7 +3,9 @@
 ## 命名規則
 
 ### 変数
+
 ✅ 変数名は小文字から始まる mixed-case
+
 ```cpp
 int32 score = 0;
 
@@ -17,12 +19,14 @@ bool isPlaying = false;
 ### 定数
 
 ✅ ユーザ API における定数は大文字から始まる mixed-case
+
 ```cpp
 constexpr double Pi = 3.14159265358979323846;
 
 constexpr double QuarterPi = Pi / 4.0;
 ```
 ✅📃  内部実装における定数の命名規則は変数と同じ
+
 ```cpp
 constexpr int32 k = 20;
 
@@ -34,6 +38,7 @@ constexpr size_t maxSize = 1024;
 ### 列挙子
 
 ✅ 列挙子は大文字から始まる mixed-case
+
 ```cpp
 enum class SpecialFolder
 {
@@ -46,6 +51,7 @@ enum class SpecialFolder
 ```
 
 📌 列挙子の名前が `if` を含む場合、例外的に `if` の前後をアンダースコアで区切る
+
 ```cpp
 enum class CopyOption
 {
@@ -61,6 +67,7 @@ enum class CopyOption
 
 ### 関数
 ✅ 非メンバ関数は大文字から始まる mixed-case
+
 ```cpp
 void Sleep();
 
@@ -70,6 +77,7 @@ WindowState GetWindowState();
 ```
 
 ✅ メンバ関数は小文字から始まる mixed-case
+
 ```cpp
 void Image::resize(int32 width, int32 height);
 
@@ -90,7 +98,9 @@ void Grid::remove_rows();
 ---------------------------------------
 
 ### 名前空間
+
 ✅ `s3d` 以外の名前空間は大文字からから始まる mixed-case
+
 ```cpp
 namespace s3d
 {
@@ -112,6 +122,7 @@ namespace s3d
 ```
 
 ✅📃 `s3d` 名前空間内にある内部実装のための機能に関しては `detail` 名前空間に入れる
+
 ```cpp
 namespace s3d
 {
@@ -135,6 +146,7 @@ namespace s3d
 ### クラス・構造体
 
 ✅ クラスと構造体の名前は大文字から始まる mixed-case
+
 ```cpp
 struct Date;
 
@@ -146,7 +158,9 @@ class TextReader;
 ---------------------------------------
 
 ### メンバ変数
+
 ✅ private メンバ変数は `m_` プレフィックスをつける
+
 ```cpp
 class Stopwatch
 {
@@ -181,6 +195,7 @@ for (int32 i = 0; i < 10; ++i)
 ```
 
 ✅ 座標に関するループでは `x`, `y`, `z` を使う
+
 ```cpp
 for (int32 y = 0; y < height; ++y)
 {
@@ -192,6 +207,7 @@ for (int32 y = 0; y < height; ++y)
 ```
 
 ✅ イテレータは `it` を使う
+
 ```cpp
 for (auto it = v.begin(); it != v.end(); ++it)
 {
@@ -236,6 +252,52 @@ Color color;
 
 // ❌ double len;
 double length;
+```
+
+---------------------------------------
+
+## コーディングスタイル
+
+### インデント
+
+✅ インデントはハードタブを用いる
+
+---------------------------------------
+
+### 波括弧
+
+✅ `if` / `for` / `while` / `switch` では波括弧を省略しない
+
+```cpp
+if (n > 20)
+{
+	n = 20;
+}
+```
+
+✅ `if` / `for` / `while` / `switch` と関数定義での波括弧はオールマンスタイルを用いる
+
+```cpp
+int32 Max(const int32 a, const int32 b)
+{
+	if (a > b)
+	{
+		return a;
+	}
+	else
+	{
+		return b;
+	}
+}
+```
+
+✅ `if` / `for` / `while` / `switch` に続く `(` の直前には半角スペースを入れる
+
+```cpp
+while (System::Update())
+{
+
+}
 ```
 
 ---------------------------------------
