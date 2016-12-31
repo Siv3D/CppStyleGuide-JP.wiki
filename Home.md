@@ -210,8 +210,6 @@ for (auto it = v.begin(); it != v.end(); ++it)
 ```cpp
 class HTTPClient;
 
-class CSVReader;
-
 namespace MIDI;
 
 unit8 midiMessage;
