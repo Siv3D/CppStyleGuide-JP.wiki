@@ -4,9 +4,9 @@
  - [列挙子](https://github.com/Siv3D/CppStyleGuide-JP/wiki#列挙子)
  - [関数](https://github.com/Siv3D/CppStyleGuide-JP/wiki#関数)
  - [名前空間](https://github.com/Siv3D/CppStyleGuide-JP/wiki#名前空間)
- - [クラス・構造体](https://github.com/Siv3D/CppStyleGuide-JP/wiki#クラス・構造体)
+ - [クラス・構造体](https://github.com/Siv3D/CppStyleGuide-JP/wiki#クラス構造体)
  - [メンバ変数](https://github.com/Siv3D/CppStyleGuide-JP/wiki#メンバ変数)
  - [ループ変数](https://github.com/Siv3D/CppStyleGuide-JP/wiki#ループ変数)
- - [ソース・ヘッダファイル](https://github.com/Siv3D/CppStyleGuide-JP/wiki#ソース・ヘッダファイル)
+ - [ソース・ヘッダファイル](https://github.com/Siv3D/CppStyleGuide-JP/wiki#ソースヘッダファイル)
  - [その他](https://github.com/Siv3D/CppStyleGuide-JP/wiki#その他)
 
