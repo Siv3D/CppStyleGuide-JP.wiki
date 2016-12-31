@@ -329,19 +329,19 @@ while (System::Update())
 void Resize(int32 x, int32 y);
 ```
 
-✅ 関数定義では、仮引数の値を変更しない場合、算術型や列挙型であっても const をつける
+✅ 関数宣言時、値渡しの仮引数が算術型か列挙型であれば const はつけない
+
+```cpp
+int32 Max(int32 a, int32 b);
+```
+
+✅📃 内部実装における関数定義では、仮引数の値を変更しない場合、算術型や列挙型であっても const をつける
 
 ```cpp
 int32 Max(const int32 a, const int32 b)
 {
 	return a > b ? a : b;
 }
-```
-
-✅ 関数宣言時、値渡しの仮引数が算術型か列挙型であれば const はつけない
-
-```cpp
-int32 Max(int32 a, int32 b);
 ```
 
 ---------------------------------------
