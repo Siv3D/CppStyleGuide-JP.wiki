@@ -149,14 +149,6 @@ namespace s3d
 	{
 	
 	}
-	
-	namespace System
-	{
-		namespace detail
-		{
-
-		}	
-	}
 }
 ```
 
